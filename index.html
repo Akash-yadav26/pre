@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nirwana Grid - Presentation</title>
+<style>
+  /* GLOBAL & RESET */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    background-color: #111;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0;
+    gap: 40px;
+  }
+
+  /* SLIDE CONTAINER (16:9 Aspect Ratio) */
+  .slide {
+    background-color: #58111A; /* Deep Maroon Backdrop */
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 40px 60px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* TYPOGRAPHY */
+  .bg-watermark {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    font-size: 130px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: rgba(255, 255, 255, 0.04);
+    text-transform: uppercase;
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    line-height: 0.9;
+  }
+
+  .slide-header {
+    position: relative;
+    z-index: 2;
+  }
+
+  .slide-title {
+    font-size: 40px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1.0;
+    color: #ffffff;
+  }
+
+  .slide-subtitle {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 4px;
+  }
+
+  /* STRUCTURAL ACCENTS */
+  .accent-line {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 15px 0;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* SLIDE FOOTER */
+  .slide-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 12px;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+  }
+
+  /* CONTENT GRID LAYOUTS */
+  .content-area {
+    position: relative;
+    z-index: 2;
+    flex-grow: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    width: 100%;
+  }
+
+  /* CARDS & PANELS */
+  .panel {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #ffffff;
+  }
+
+  .panel-body {
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  /* LISTS */
+  ul.custom-list {
+    list-style: none;
+  }
+
+  ul.custom-list li {
+    position: relative;
+    padding-left: 16px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  ul.custom-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  /* TECH LOGO STYLING */
+  .tech-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .tech-icon-lg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .logo-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    width: fit-content;
+  }
+
+  /* ANIMATED DIAGRAM & GRAPHICAL COMPONENTS */
+  .diagram-wrapper {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 12px;
+    width: 100%;
+    margin-top: auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .complex-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .diagram-node-complex {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 10px;
+    border-radius: 3px;
+    min-width: 110px;
+    text-align: center;
+  }
+
+  .node-title {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .node-sub {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .connector-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    position: relative;
+    padding: 0 5px;
+  }
+
+  .animated-wire {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+    margin: 4px 0;
+  }
+
+  .animated-pulse {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    animation: pulse-move 2s infinite linear;
+  }
+
+  .signal-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse-move {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  .mesh-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    position: relative;
+  }
+
+  .mesh-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mesh-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: scan-line 3s infinite ease-in-out;
+  }
+
+  @keyframes scan-line {
+    0%, 100% { transform: scaleX(0); }
+    50% { transform: scaleX(1); }
+  }
+
+  /* STYLIZED ARCHITECTURE BOARD */
+  .arch-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    justify-content: space-between;
+  }
+
+  .arch-section {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    padding: 10px 14px;
+    position: relative;
+  }
+
+  .arch-header-tag {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 4px;
+  }
+
+  .arch-flow-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .arch-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .arch-pill-sub {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .arch-arrow {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 10px;
+  }
+
+  .arch-connector-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 0;
+    position: relative;
+  }
+
+  .arch-connector-text {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(88, 17, 26, 0.9);
+    padding: 2px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    z-index: 2;
+  }
+
+  .arch-routes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .arch-route-item {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3px 6px;
+    font-size: 9px;
+    font-family: "Courier New", Courier, monospace;
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+  }
+
+  .arch-integrations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .arch-integration-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 8px;
+    border-radius: 3px;
+  }
+
+  .arch-card-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .arch-card-desc {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  /* WEBSITE LINK CONTAINER (SLIDE 6) */
+  .site-link-container {
+    margin-top: 25px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 28px;
+    border-radius: 4px;
+  }
+
+  .site-link-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .site-link {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .site-link:hover {
+    color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-1px);
+  }
+
+  .flow-chart-img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+</style>
+</head>
+<body>
+
+  <!-- ==================== SLIDE 1: COVER PAGE ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">NIRWANA<br>GRID</div>
+    
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2;">
+      <span class="badge">INTERNSHIP PROJECT</span>
+      <span class="badge">[ WEB DEV ]</span>
+    </div>
+
+    <div style="position: relative; z-index: 2; margin-top: auto; margin-bottom: auto;">
+      <h1 style="font-size: 88px; font-weight: 900; line-height: 0.85; letter-spacing: -3px; text-transform: uppercase;">
+        NIRWANA<br><span style="color: rgba(255,255,255,0.4);">GRID</span>
+      </h1>
+      <div class="accent-line"></div>
+      <p style="font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">
+        Smart Energy & Infrastructure Platform
+      </p>
+      <p style="font-size: 14px; letter-spacing: 1px; color: rgba(255,255,255,0.6); margin-top: 6px;">
+        Full-Stack React + Express + Redis + MongoDB Architecture
+      </p>
+      <div class="site-link-container">
+        <div class="site-link-title">Explore the platform</div>
+        <a class="site-link" href="https://nirwanagrid.com/" target="_blank" rel="noopener noreferrer">nirwanagrid.com</a>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div>
+        <div class="footer-text" style="color: #fff; font-weight: 700;">Akash Yadav</div>
+        <div class="footer-text">Full-Stack Engineering Intern</div>
+      </div>
+      <div class="footer-text">2026 EDITION</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 2: PROJECT OVERVIEW ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">OVERVIEW</div>
+
+    <div class="slide-header">
+      <div class="badge">01 // INTRODUCTION</div>
+      <h2 class="slide-title">Project Overview</h2>
+      <p class="slide-subtitle">& Problem Statement</p>
+    </div>
+
+    <div class="content-area">
+      <div class="grid-2">
+        <div class="panel">
+          <div>
+            <div class="panel-title">Mission & Core Objective</div>
+            <p class="panel-body" style="margin-bottom: 10px;">
+              Connecting modern web technology with home automation, agricultural smart grids, and industrial energy solutions.
+            </p>
+            <ul class="custom-list">
+              <li>Scalable digital platform for smart energy infrastructure.</li>
+              <li>Covers product discovery, service requests, and career portals.</li>
+              <li>End-to-end management of inquiries and field installations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <div class="panel-title">Dual System Architecture</div>
+            <ul class="custom-list" style="margin-bottom: 12px;">
+              <li><strong>Public Web Application:</strong> High-performance UI tailored for consumer engagement and discovery.</li>
+              <li><strong>Admin Dashboard:</strong> Authenticated portal managing workflows, catalog state, and controls.</li>
+            </ul>
+            <div class="panel-title">Core Engineering Challenge</div>
+            <p class="panel-body">
+              Seamlessly coupling a fluid client interface with secure REST APIs while enforcing strict RBAC.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram-wrapper">
+        <div class="complex-diagram">
+          <div class="diagram-node-complex">
+            <div class="node-title">
+              <!-- React Logo SVG -->
+              <svg class="tech-icon" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="8" fill="#61DAFB"/></svg>
+              Public Client
+            </div>
+            <div class="node-sub">React 19 / UI</div>
+          </div>
+          
+          <div class="connector-group">
+            <span class="signal-label">HTTPS / REST API</span>
+            <div class="animated-wire"><div class="animated-pulse"></div></div>
+          </div>
+
+          <div class="diagram-node-complex">
+            <div class="node-title">
+              <!-- Node.js Logo SVG -->
+              <svg class="tech-icon" viewBox="0 0 128 128"><path fill="#83CD29" d="M64 12.8L11.5 43.1v60.6L64 134l52.5-30.3V43.1L64 12.8z"/></svg>
+              API Gateway
+            </div>
+            <div class="node-sub">Express / Auth Check</div>
+          </div>
+
+          <div class="connector-group">
+            <span class="signal-label">RBAC Validation</span>
+            <div class="animated-wire"><div class="animated-pulse"></div></div>
+          </div>
+
+          <div class="diagram-node-complex">
+            <div class="node-title">
+              <!-- React Logo SVG -->
+              <svg class="tech-icon" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="8" fill="#61DAFB"/></svg>
+              Admin Console
+            </div>
+            <div class="node-sub">Dashboard UI</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-text">Nirwana Grid Architecture</div>
+      <div class="footer-text">01 / 06</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 3: SYSTEM ARCHITECTURE ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">SYSTEM</div>
+
+    <div class="slide-header">
+      <div class="badge">02 // ARCHITECTURE</div>
+      <h2 class="slide-title">System Architecture</h2>
+      <p class="slide-subtitle">Full Structural Data Flow</p>
+    </div>
+
+    <div class="content-area">
+      <div class="arch-container">
+        
+        <!-- FRONTEND LAYER -->
+        <div class="arch-section">
+          <div class="arch-header-tag">
+            <span>Frontend Tier</span>
+            <span style="color: rgba(255,255,255,0.5);">admin-panel</span>
+          </div>
+          <div class="arch-flow-pills">
+            <div class="arch-pill">
+              <!-- React Logo -->
+              <svg class="tech-icon" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="8" fill="#61DAFB"/></svg>
+              React 19 UI
+            </div>
+            <span class="arch-arrow">➔</span>
+            <div class="arch-pill">React Router</div>
+            <span class="arch-arrow">➔</span>
+            <div class="arch-pill">ProtectedAdminRoute</div>
+            <span class="arch-arrow">➔</span>
+            <div class="arch-pill">
+              Axios API Client 
+              <span class="arch-pill-sub">(VITE_BACKEND_URL)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONNECTOR LAYER -->
+        <div class="arch-connector-bar">
+          <div class="animated-wire" style="position: absolute; width: 100%; z-index: 1;">
+            <div class="animated-pulse"></div>
+          </div>
+          <div class="arch-connector-text">
+            HTTP REST + JSON | Bearer Token + Credentials (Bi-directional Data Flow)
+          </div>
+        </div>
+
+        <!-- BACKEND LAYER -->
+        <div class="arch-section">
+          <div class="arch-header-tag">
+            <span>Backend Tier</span>
+            <span style="color: rgba(255,255,255,0.5);">Node.js + Express</span>
+          </div>
+
+          <!-- Top Middleware & Auth Pipeline -->
+          <div class="arch-flow-pills" style="margin-bottom: 10px;">
+            <div class="arch-pill" style="border-color: rgba(255,255,255,0.3);">
+              <!-- Node Logo -->
+              <svg class="tech-icon" viewBox="0 0 128 128"><path fill="#83CD29" d="M64 12.8L11.5 43.1v60.6L64 134l52.5-30.3V43.1L64 12.8z"/></svg>
+              index.js
+            </div>
+            <span class="arch-arrow">➔</span>
+            <div class="arch-pill">
+              Middleware
+              <span class="arch-pill-sub">(JSON Parser, Cookie Parser, CORS)</span>
+            </div>
+            <span class="arch-arrow">➔</span>
+            <div class="arch-pill">JWT Auth & Admin Authorization</div>
+          </div>
+
+          <!-- API Routes Section -->
+          <div style="margin-bottom: 8px;">
+            <div style="font-size: 8px; letter-spacing: 1px; color: rgba(255,255,255,0.5); text-transform: uppercase; margin-bottom: 4px;">API Route Modules</div>
+            <div class="arch-routes-grid">
+              <div class="arch-route-item">/api/v1/auth</div>
+              <div class="arch-route-item">/product</div>
+              <div class="arch-route-item">/categories</div>
+              <div class="arch-route-item">/sub-categories</div>
+              <div class="arch-route-item">/discount</div>
+              <div class="arch-route-item">/installations</div>
+              <div class="arch-route-item">/contact</div>
+              <div class="arch-route-item">/feedback</div>
+            </div>
+          </div>
+
+          <!-- Controllers -->
+          <div class="arch-pill" style="width: 100%; justify-content: center; background: rgba(0,0,0,0.3); border-style: dashed;">
+            Controllers <span class="arch-pill-sub">(Business Logic & Validation)</span>
+          </div>
+        </div>
+
+        <!-- PERSISTENCE & INTEGRATIONS -->
+        <div class="arch-section">
+          <div class="arch-header-tag">
+            <span>Persistence & External Integrations</span>
+            <span style="color: rgba(255,255,255,0.5);">Data & Services Layer</span>
+          </div>
+          
+          <div class="arch-integrations-grid">
+            <div class="arch-integration-card">
+              <div class="arch-card-title">
+                <!-- MongoDB SVG -->
+                <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#47A248" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.93c0 .39-.32.71-.71.71h-.58c-.39 0-.71-.32-.71-.71V14h2v2.93zM12 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+                MongoDB
+              </div>
+              <div class="arch-card-desc">(Mongoose Models)</div>
+              <div style="font-size: 7px; color: rgba(255,255,255,0.4); margin-top: 4px;">[ Read / Write ]</div>
+            </div>
+
+            <div class="arch-integration-card">
+              <div class="arch-card-title">
+                <!-- Cloudinary SVG -->
+                <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#3448C5" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                Cloudinary
+              </div>
+              <div class="arch-card-desc">(Product Images)</div>
+              <div style="font-size: 7px; color: rgba(255,255,255,0.4); margin-top: 4px;">[ Uploads ]</div>
+            </div>
+
+            <div class="arch-integration-card">
+              <div class="arch-card-title">
+                <!-- Mail SVG -->
+                <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#EA4335" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                SMTP / Nodemailer
+              </div>
+              <div class="arch-card-desc">(Email Flows)</div>
+              <div style="font-size: 7px; color: rgba(255,255,255,0.4); margin-top: 4px;">[ Emails ]</div>
+            </div>
+
+            <div class="arch-integration-card" style="position: relative;">
+              <div class="arch-card-title">
+                <!-- Map SVG -->
+                <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#4285F4" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                Google Maps / Mapbox
+              </div>
+              <div class="arch-card-desc">(Frontend Map Services)</div>
+              <div style="font-size: 7px; color: rgba(255,255,255,0.4); margin-top: 4px;">[ Maps API ➔ React 19 UI ]</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-text">Nirwana Grid Architecture</div>
+      <div class="footer-text">02 / 06</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 4: SYSTEM FLOW DIAGRAMS ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">FLOWS</div>
+
+    <div class="slide-header">
+      <div class="badge">03 // VISUALIZATION</div>
+      <h2 class="slide-title">Whole System Overview</h2>
+      <p class="slide-subtitle">Flow Diagrams & System Architecture Map</p>
+    </div>
+
+    <div class="content-area">
+      <img src="Gemini_Generated_Image_vwkajhvwkajhvwka.png" alt="Whole System Overview Diagrams" class="flow-chart-img" />
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-text">Nirwana Grid Architecture</div>
+      <div class="footer-text">03 / 06</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 5: FEATURES & ENGINEERING ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">ENGINEERING</div>
+
+    <div class="slide-header">
+      <div class="badge">04 // IMPLEMENTATION</div>
+      <h2 class="slide-title">Key Accomplishments</h2>
+      <p class="slide-subtitle">Features & Technical Solutions</p>
+    </div>
+
+    <div class="content-area">
+      <!-- TECH LOGO STRIP -->
+      <div class="logo-strip">
+        <span style="font-size: 10px; font-weight: 800; letter-spacing: 1px; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-right: 4px;">POWERED BY:</span>
+        <svg class="tech-icon tech-icon-lg" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#61DAFB" stroke-width="5" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="8" fill="#61DAFB"/></svg>
+        <svg class="tech-icon tech-icon-lg" viewBox="0 0 128 128"><path fill="#83CD29" d="M64 12.8L11.5 43.1v60.6L64 134l52.5-30.3V43.1L64 12.8z"/></svg>
+        <svg class="tech-icon tech-icon-lg" viewBox="0 0 24 24"><path fill="#47A248" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.93c0 .39-.32.71-.71.71h-.58c-.39 0-.71-.32-.71-.71V14h2v2.93zM12 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+        <svg class="tech-icon tech-icon-lg" viewBox="0 0 24 24"><path fill="#3448C5" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div>
+            <div class="panel-title">Core Feature Engineering</div>
+            <ul class="custom-list">
+              <li><strong>Dynamic Product Catalog:</strong> Multi-level categories, dynamic discount engines, and multipart media uploads.</li>
+              <li><strong>Interactive Mapping:</strong> Geographic installation visualization leveraging Google Maps / Mapbox APIs.</li>
+              <li><strong>Role-Based Admin Portal:</strong> Fine-grained route protection for administrative operations.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <div class="panel-title">Technical Challenges Solved</div>
+            <ul class="custom-list">
+              <li><strong>State Synchronization:</strong> Unified complex frontend UI state with asynchronous REST API mutation flows.</li>
+              <li><strong>Environment Security:</strong> Handled complex CORS rules and environment isolation.</li>
+              <li><strong>Auth Persistence:</strong> Optimized token lifecycle using HTTP-only cookies supplemented by Bearer fallback.</li>
+              <li><strong>Architecture Refinement:</strong> Implemented reusable Axios interceptors and global error boundaries.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram-wrapper">
+        <div class="complex-diagram">
+          <div class="diagram-node-complex">
+            <div class="node-title">User Form</div>
+            <div class="node-sub">Multipart File</div>
+          </div>
+
+          <div class="connector-group">
+            <span class="signal-label">Multer Buffer</span>
+            <div class="animated-wire"><div class="animated-pulse"></div></div>
+          </div>
+
+          <div class="diagram-node-complex">
+            <div class="node-title">
+              <svg class="tech-icon" viewBox="0 0 128 128"><path fill="#83CD29" d="M64 12.8L11.5 43.1v60.6L64 134l52.5-30.3V43.1L64 12.8z"/></svg>
+              REST Endpoint
+            </div>
+            <div class="node-sub">Token Validation</div>
+          </div>
+
+          <div class="connector-group">
+            <span class="signal-label">CDN Sync Stream</span>
+            <div class="animated-wire"><div class="animated-pulse"></div></div>
+          </div>
+
+          <div class="diagram-node-complex">
+            <div class="node-title">
+              <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#3448C5" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+              Cloudinary CDN
+            </div>
+            <div class="node-sub">Asset Optimization</div>
+          </div>
+
+          <div class="connector-group">
+            <span class="signal-label">URL Reference</span>
+            <div class="animated-wire"><div class="animated-pulse"></div></div>
+          </div>
+
+          <div class="diagram-node-complex">
+            <div class="node-title">
+              <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#47A248" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14.93c0 .39-.32.71-.71.71h-.58c-.39 0-.71-.32-.71-.71V14h2v2.93zM12 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+              Mongo Collection
+            </div>
+            <div class="node-sub">Product Saved</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-text">Nirwana Grid Architecture</div>
+      <div class="footer-text">04 / 06</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 6: SECURITY & BACKEND CAPABILITIES ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">BACKEND</div>
+
+    <div class="slide-header">
+      <div class="badge">05 // PRODUCTION ARCHITECTURE</div>
+      <h2 class="slide-title">Security & Systems</h2>
+      <p class="slide-subtitle">Performance, Infrastructure & Backend Capabilities</p>
+    </div>
+
+    <div class="content-area">
+      <div class="grid-3">
+        <div class="panel">
+          <div>
+            <div class="panel-title">Security Controls</div>
+            <ul class="custom-list">
+              <li>Integrated rate-limiting to prevent DDoS/abuse.</li>
+              <li>Google reCAPTCHA verification on public forms.</li>
+              <li>Strict environment secret isolation & least privilege authorization.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <div class="panel-title">Backend Services</div>
+            <ul class="custom-list">
+              <li><strong>Redis Caching Layer:</strong> In-memory data caching for fast query responses.</li>
+              <li><strong>Async Job Queues:</strong> Background processing for emails & logs.</li>
+              <li><strong>Container Observability:</strong> Dockerized environment with logging.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div>
+            <div class="panel-title">Performance & Ops</div>
+            <ul class="custom-list">
+              <li>Cloudinary CDN image transformation for reduced payloads.</li>
+              <li>React component lazy-loading and code-splitting.</li>
+              <li>Automated health checks & decoupled CI/CD.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="diagram-wrapper">
+        <div class="mesh-container">
+          <div class="mesh-box">
+            <div class="node-title">
+              <svg class="tech-icon" viewBox="0 0 128 128"><path fill="#83CD29" d="M64 12.8L11.5 43.1v60.6L64 134l52.5-30.3V43.1L64 12.8z"/></svg>
+              Request Throttling
+            </div>
+            <div class="node-sub">Express Rate Limiter</div>
+          </div>
+          <div class="mesh-box">
+            <div class="node-title">
+              <!-- Redis Logo -->
+              <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#D82C20" d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8l6.9 3.5-6.9 3.4-6.9-3.4L12 4.8z"/></svg>
+              In-Memory Cache
+            </div>
+            <div class="node-sub">Redis Data Engine</div>
+          </div>
+          <div class="mesh-box">
+            <div class="node-title">
+              <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#EA4335" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              Async Worker Queue
+            </div>
+            <div class="node-sub">SMTP Email Dispatch</div>
+          </div>
+          <div class="mesh-box">
+            <div class="node-title">
+              <!-- Docker Logo -->
+              <svg class="tech-icon" viewBox="0 0 24 24"><path fill="#2496ED" d="M13 10h-2V8h2v2zm0-3h-2V5h2v2zm-3 3H8V8h2v2zm0-3H8V5h2v2zm-3 3H4V8h2v2zm0-3H4V5h2v2zm12 3h-2V8h2v2zm0-3h-2V5h2v2zm3 3h-2V8h2v2zm0-3h-2V5h2v2zM2 13c0 4.4 3.6 8 8 8s8-3.6 8-8"/></svg>
+              Container Instance
+            </div>
+            <div class="node-sub">Docker App Environment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-text">Nirwana Grid Architecture</div>
+      <div class="footer-text">05 / 06</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 7: THANK YOU ==================== -->
+  <div class="slide">
+    <div class="bg-watermark">THANK<br>YOU</div>
+
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 2;">
+      <span class="badge">06 // CLOSING</span>
+    </div>
+
+    <div style="position: relative; z-index: 2; margin: auto 0;">
+      <h2 class="slide-title" style="font-size: 76px;">Thank You</h2>
+      <div class="accent-line"></div>
+      <p style="font-size: 22px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;">Nirwana Grid</p>
+      <a class="site-link" href="https://nirwanagrid.com/" target="_blank" rel="noopener noreferrer">nirwanagrid.com</a>
+    </div>
+
+    <div class="slide-footer">
+      <div class="footer-text">Nirwana Grid Architecture</div>
+      <div class="footer-text">06 / 06</div>
+    </div>
+  </div>
+
+</body>
+</html>
